@@ -1,5 +1,6 @@
 package dev.fx.instantmace;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -11,7 +12,6 @@ import net.minecraft.resources.Identifier;
 
 public class FxInstantMaceClient implements ClientModInitializer {
     public static final String MOD_ID = "fxims";
-    private static final int KEY_K = 75; // GLFW_KEY_K
 
     /** Default OFF. */
     public static boolean enabled = false;
@@ -24,7 +24,7 @@ public class FxInstantMaceClient implements ClientModInitializer {
                 KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
 
         toggleKey = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.fxims.toggle", KEY_K, category));
+                new KeyMapping("key.fxims.toggle", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, category));
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (toggleKey.consumeClick()) {
