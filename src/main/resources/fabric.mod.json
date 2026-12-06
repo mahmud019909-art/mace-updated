@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "fxims",
+  "version": "${version}",
+  "name": "FX Instant Mace Switch",
+  "description": "Press K to toggle. When ON, left-clicking a player instantly swaps to a hotbar Mace, attacks once, then restores your slot.",
+  "authors": ["FX"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.fx.instantmace.FxInstantMaceClient"] },
+  "mixins": ["fxims.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~26.3",
+    "fabric-api": "*"
+  }
+}
